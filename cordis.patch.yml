@@ -1,0 +1,4 @@
+# Bundle patch layer: register dsh-approval-human's loader entry.
+- insert:
+    - id: dsh-approval-human
+      name: dsh-approval-human

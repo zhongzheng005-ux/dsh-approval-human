@@ -1,0 +1,66 @@
+{
+  "name": "dsh-approval-human",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Turn DSH's permission-approval dialog into plain language: what it wants, what will happen, how bad it can get — with the raw technical prompt folded away at the bottom.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "approval",
+    "sandbox",
+    "ui",
+    "client-plugin"
+  ],
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "screenshots.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2"
+  },
+  "scripts": {
+    "test": "node test/smoke.cjs && node test/smoke2.cjs",
+    "check": "node --check lib/client.js && node --check lib/index.js",
+    "install-plugin": "powershell -NoProfile -ExecutionPolicy Bypass -File ./install.ps1",
+    "uninstall-plugin": "powershell -NoProfile -ExecutionPolicy Bypass -File ./uninstall.ps1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhongzheng005-ux/dsh-approval-human.git"
+  },
+  "homepage": "https://zhongzheng005-ux.github.io/posts/dsh-approval-human/",
+  "bugs": {
+    "url": "https://github.com/zhongzheng005-ux/dsh-approval-human/issues"
+  },
+  "author": "zhongzheng005-ux",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
